@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: researchpy
+  version: "0.3.7.3"
+  python_min: "3.12"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/researchpy/researchpy-${{ version }}.tar.gz
+  sha256: a0c69d726a4167271c2a964be0520635e10c0e922eeb8d81d37af161ea3b1fde
+  patches:
+    - patches/0001-repair-broken-signatures.patch
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=61.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - requests >=2.34.2
+    - formulaic >=1.2.2
+    - scipy
+    - numpy
+    - pandas
+    - statsmodels
+    - patsy
+
+tests:
+  - python:
+      imports:
+        - researchpy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Researchpy produces Pandas DataFrames that contain relevant statistical testing information that is commonly required for academic research.
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  homepage: https://github.com/researchpy/researchpy
+
+extra:
+  recipe-maintainers:
+    - rxm7706
